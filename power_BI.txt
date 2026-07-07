@@ -1,0 +1,121 @@
+# 📱 Mobile Shop Sales Analysis — Power BI Dashboard
+
+An end-to-end Power BI dashboard analyzing sales performance for a mobile phone retail business — covering revenue trends, brand performance, customer demographics, and city-wise distribution.
+
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black)
+![Status](https://img.shields.io/badge/status-complete-brightgreen)
+
+---
+
+## 📊 Overview
+
+This project uses a star-schema data model built from a mobile shop's transactional data to deliver a single-page interactive dashboard. It highlights total sales, quantity sold, average selling price, and customer counts, and breaks these down by brand, gender, city, and time period.
+
+**Key business questions answered:**
+- Which brands generate the highest revenue and sales volume?
+- How does average selling price vary by gender?
+- Which cities contribute the most customers and sales?
+- How are sales trending month-over-month and year-over-year?
+- Who are the top customers by revenue?
+
+---
+
+## 🗂️ Data Model
+
+The dataset (`Mobile_Shop_Sales_Dataset.xlsx`) follows a star schema with one fact table and three dimension tables:
+
+| Table | Description | Rows |
+|---|---|---|
+| **FactSales** | Transaction-level sales records (invoice, date, quantity, price, discount, GST, net amount) | 200 |
+| **DimProduct** | Product catalog (name, brand, category, RAM, storage, color, cost price, MRP) | 20 |
+| **DimBrand** | Brand master (Apple, Samsung, Vivo, Oppo, Xiaomi) with country of origin | 5 |
+| **DimCustomer** | Customer master (name, gender, city) | 50 |
+
+**Date range covered:** January 2024 – June 2026
+**Cities covered:** Bengaluru, Mangaluru, Hubballi, Mysuru
+
+### Relationships
+- `DimProduct[BrandID]` → `DimBrand[BrandID]`
+- `FactSales[ProductID]` → `DimProduct[ProductID]`
+- `FactSales[CustomerID]` → `DimCustomer[CustomerID]`
+- `FactSales[SalesDate]` → `DimDate[Date]` (date table for time intelligence)
+
+---
+
+## 📈 Dashboard Features
+
+The report page includes:
+
+**KPI Cards**
+- Total Sales
+- Total Quantity Sold
+- Average Selling Price
+- Total Unique Customers
+
+**Visuals**
+- Clustered column chart — Total Sales by Brand
+- Clustered column chart — Quantity Sold by Brand and City
+- Bar chart — Average Selling Price by Gender
+- Donut chart — Unique Customers by City
+- Line chart — Monthly sales trend
+- Line chart — Year-to-Date Sales vs Prior Year Sales (time intelligence)
+- Clustered bar chart — Top Customers by Total Sales
+
+**Interactivity**
+- Slicers for City and Month, allowing users to filter the entire report dynamically
+
+---
+
+## 🧮 Key DAX Measures
+
+| Measure | Purpose |
+|---|---|
+| `Tot_Sales` | Total revenue from net sales amount |
+| `tot_qty` | Total units sold |
+| `Avg_Selling_Price` | Average selling price per unit |
+| `tot_cust` / `Unq_Customers` | Distinct customer count |
+| `YTD Sales` | Year-to-date cumulative sales |
+| `PY Sales` | Prior year sales for comparison |
+
+---
+
+## 🛠️ Tools & Technologies
+
+- **Power BI Desktop** — data modeling, DAX measures, and dashboard design
+- **Excel** — source data (star schema workbook)
+- **DAX** — time intelligence and aggregation measures
+- **Power Query** — data shaping and relationships
+
+---
+
+## 📁 Repository Contents
+
+```
+├── Mock_practical.pbix              # Power BI report file
+├── Mobile_Shop_Sales_Dataset.xlsx   # Source dataset (star schema)
+└── README.md                        # Project documentation
+```
+
+---
+
+## 🚀 How to Use
+
+1. Clone or download this repository.
+2. Open `Mock_practical.pbix` in **Power BI Desktop** (free download from Microsoft).
+3. If prompted, update the data source path to point to `Mobile_Shop_Sales_Dataset.xlsx` on your machine.
+4. Explore the dashboard using the City and Month slicers.
+
+---
+
+## 👤 Author
+
+**Vishalini V S**
+B.E. Computer Science & Data Science | Data Science/Data Engineering Intern
+
+[LinkedIn](https://linkedin.com/in/vishalini-v-s-74aa0829b) • [GitHub](https://github.com/vishalini28)
+
+---
+
+## 📄 License
+
+This project is intended for educational and portfolio purposes.
